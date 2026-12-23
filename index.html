@@ -326,7 +326,7 @@ function nHolly(x,y,s){holly(x+12.6*s,y+3.6*s,s*.9)}
 PROG=[[57,60,64,69],[53,57,60,65],[48,52,55,60],[55,59,62,67]];
 MEL=[76,0,74,72,74,0,0,0, 72,0,71,69,71,0,0,0, 69,0,67,65,67,0,72,0, 71,0,0,0,0,0,0,0];
 try{document.fonts&&document.fonts.load("600 10px Caveat")}catch(e){}
-(function(){var st=document.createElement("style");st.textContent=".stars{display:flex;gap:6px}.stars button{border:0;background:none;font-size:30px;color:#e8d8c8;padding:0}.stars button.on{color:#e0a84a}.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:32px;height:32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #e8c8d4}.sw button.on{box-shadow:0 0 0 3px #b4477a}.gl{display:flex;align-items:center;justify-content:center;gap:22px;margin:10px 0}.gl button{width:48px;height:48px;border-radius:50%;border:0;background:#ffd6e6;font:900 26px Nunito;color:#b4477a}.gl b{font:900 40px Nunito;color:#3d2340;min-width:70px;text-align:center}.qa[rows='1']{resize:none}";document.head.appendChild(st)})();
+(function(){var st=document.createElement("style");st.textContent=".stars{display:flex;gap:6px}.stars button{border:0;background:none;font-size:30px;color:#e8d8c8;padding:0}.stars button.on{color:#e0a84a}.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:32px;height:32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #e8c8d4}.sw button.on{box-shadow:0 0 0 3px #b4477a}.gl{display:flex;align-items:center;justify-content:center;gap:22px;margin:10px 0}.gl button{width:48px;height:48px;border-radius:50%;border:0;background:#ffd6e6;font:900 26px Nunito;color:#b4477a}.gl b{font:900 40px Nunito;color:#3d2340;min-width:70px;text-align:center}.qa[rows='1']{resize:none}.how p{margin:8px 0;font:600 14px Nunito,system-ui;line-height:1.35;color:#3d2340}.how b{color:#b4477a}";document.head.appendChild(st)})();
 var PAPERC="#fbf3e4",INKC="#4a2e3a";
 function snd(n){if(!S.snd||!AC||!abus())return;var t=AC.currentTime;
  if(n==="page"){noise(t,.28,.06,"bandpass",2400,.7);noise(t+.12,.18,.04,"highpass",4000,.7)}
@@ -338,7 +338,12 @@ var RAIN=0;setInterval(function(){if(RAIN&&S.snd&&AC&&abus()&&AC.state==="runnin
 function paper(on){if(on){X.shadowColor="rgba(80,50,30,.33)";X.shadowOffsetX=5;X.shadowOffsetY=6;X.shadowBlur=3}else{X.shadowColor="transparent";X.shadowOffsetX=0;X.shadowOffsetY=0;X.shadowBlur=0}}
 function popK(t,d){return sm(clamp((t-G.t0-(d||0)-180)/650,0,1))}
 function pop(t,x,base,d,fn){var k=popK(t,d);if(k<=0)return;X.save();X.translate(x,base);X.transform(1,0,0,k,0,0);X.translate(-x,-base);paper(true);fn(k);paper(false);X.restore()}
-function hand(s,x,y,sz,c,al,mw){X.font="600 "+sz+"px Caveat, cursive";X.fillStyle=c||INKC;X.textAlign=al||"center";X.textBaseline="middle";if(mw)X.fillText(s,x,y,mw);else X.fillText(s,x,y)}
+function seatClip(x,y,s,cut){X.save();X.beginPath();X.rect(x-40*s,y-60*s,100*s,(cut+60)*s);X.clip()}
+function sitLegs(x,y,s,leg,shoe,blanket){X.save();X.translate(x,y);X.scale(s,s);if(!blanket){rr(3.2,21.6,5.4,3.4,1.6,leg);rr(9.4,21.6,5.4,3.4,1.6,leg);}rr(4.2,24.2,3.4,4.8,1.3,leg);rr(10.4,24.2,3.4,4.8,1.3,leg);ell(5.9,29.2,2.4,1.2,shoe);ell(12.1,29.2,2.4,1.2,shoe);X.restore()}
+function doodiSit(x,y,s,t,pose,o){o=o||{};seatClip(x,y,s,23);doodi(x,y,s,t,pose,o);X.restore();if(!o.noLegs)sitLegs(x,y,s,K.grey,K.shoe,o.blanket)}
+function danSit(x,y,s,t,pose,o){o=o||{};seatClip(x,y,s,23.2);dan(x,y,s,t,pose,o);X.restore();if(!o.noLegs)sitLegs(x-.8*s,y-.6*s,s*.95,HERFIT.bot||"#2a2a32",HERFIT.shoe||"#4a2e22",o.blanket)}
+function hint(t,x,y,label,dir){var b=Math.sin(t/220)*2;X.save();X.globalAlpha=.95;var tw=label.length*2.2+8,bx=dir==="up"?x:x,by=dir==="up"?y+10+b:y-12-b;rr(bx-tw/2,by-4.4,tw,8.4,4,"#b4477a");X.fillStyle="#b4477a";X.beginPath();if(dir==="up"){X.moveTo(bx-2,by-4.4);X.lineTo(bx,by-7.4);X.lineTo(bx+2,by-4.4)}else{X.moveTo(bx-2,by+4);X.lineTo(bx,by+7);X.lineTo(bx+2,by+4)}X.fill();txt(label,bx,by+.2,3.8,"#fff","900");X.restore();X.globalAlpha=.5+.5*Math.sin(t/220);X.strokeStyle="#ff5c93";X.lineWidth=.7;X.setLineDash([1.2,1]);X.beginPath();X.arc(x,y,6+Math.sin(t/220),0,7);X.stroke();X.setLineDash([]);X.globalAlpha=1}
+function hand(s,x,y,sz,c,al,mw){X.font="600 "+sz+"px Caveat, 'Bradley Hand', 'Segoe Print', cursive";X.fillStyle=c||INKC;X.textAlign=al||"center";X.textBaseline="middle";if(mw)X.fillText(s,x,y,mw);else X.fillText(s,x,y)}
 function pageBase(t,num,title){grad("#6a4632","#3e2618");for(var i=0;i<14;i++)ln(0,i*12+((t/9000)%1),VW,i*12,"rgba(0,0,0,.08)",.5);
  for(i=0;i<4;i++)rr(8+i*.7,10+i*.6,106,142,3,["#e6dcc8","#ede3d0","#f3ead8","#f7efdf"][i]);rr(6,8,106,142,3,PAPERC);
  var g=X.createLinearGradient(6,0,18,0);g.addColorStop(0,"rgba(120,80,40,.35)");g.addColorStop(1,"rgba(120,80,40,0)");X.fillStyle=g;X.fillRect(6,8,12,142);
@@ -379,28 +384,32 @@ SC.push({enter:function(){cap("A book. For the girl who reads them faster than I
   openBook(60,96,2.4,"#ffd34d",true,t);for(i=0;i<6;i++){var a=t/900+i;heartShape(60+Math.cos(a)*22,96+Math.sin(a)*10,.9,"rgba(255,211,77,.7)")}
   txt("by Doodi, for Danoya",60,128,3.6,"#ffe6a0","700");X.restore();rr(76,140,5,16,0,"#ff5c93");X.fillStyle="#ff5c93";X.beginPath();X.moveTo(76,156);X.lineTo(78.5,153);X.lineTo(81,156);X.fill();drawParts()},
  tap:function(){openCover()}});
-function openCover(){if(G.cov)return;G.cov=now();MUSON=true;snd("page");btns([]);later(650,function(){G.cov=0;turn(1)})}
+function openCover(){if(G.cov)return;G.cov=now();MUSON=true;snd("page");btns([]);later(650,function(){G.cov=0;turn(1);if(!S.howSeen)later(900,howTo)})}
+function howTo(){S.howSeen=1;store();modal('<h3>📖 HOW TO READ THIS BOOK</h3><div class="how"><p><b>👉 Turn the page:</b> swipe left, or tap ▶ under the page. ◀ goes back.</p><p><b>🩷 Pink tabs:</b> press and drag them sideways. Things happen.</p><p><b>✨ Glowing or dashed circles:</b> tap them.</p><p><b>🔘 Buttons under the page:</b> each page has its own. Try them all.</p><p><b>📝 The text box under the page</b> tells you what to do on every page.</p></div><button class="go" onclick="document.getElementById(\'modal\').classList.remove(\'on\')">Got it, let\'s read 📖</button>')}
 /* 1 the reader */
-SC.push({enter:function(){G.r={v:0,flap:0,words:[]};cap("Chapter One. Once upon a time, in Middlesbrough, there lived a girl who could finish a whole book before I finished my tea. ☕");later(4200,function(){if(!G.r.lit&&!G.r.flap)cap("Pull the tab to switch on her lamp. Then lift the cushion. 👀")});nav()},
+SC.push({enter:function(){G.r={v:0,flap:0,words:[]};cap("Chapter One. Once upon a time, in Middlesbrough, there lived a girl who could finish a whole book before I finished my tea. ☕");later(4200,function(){if(!G.r.lit&&!G.r.flap)cap("👉 Drag the pink PULL tab to the right to switch on her lamp. Then tap the little cushion on the armrest. 👀","What to do")});nav()},
  draw:function(t){var r=G.r;pageBase(t,"1","Chapter One: The Reader");
   pop(t,60,118,0,function(){X.fillStyle="#f0d8e4";X.beginPath();X.ellipse(60,118,44,6,0,0,7);X.fill()});
   pop(t,30,118,80,function(){lamp(28,118,r.v)});
-  pop(t,74,118,160,function(){armchair(74,112,"#c86a8a");if(!r.flap){rr(66,98,16,8,3,"#ffd6e6");txt("lift me",74,102.4,2.6,"#b4477a","800")}});
-  if(r.flap){var fk=clamp((now()-r.flap)/500,0,1);X.save();paper(true);X.translate(74,98);X.transform(1,0,0,1-fk*1.6,0,0);rr(-8,-8,16,8,3,"#ffd6e6");paper(false);X.restore();if(fk>.6){rr(64,99,20,8,1,"#fffaf0");txt("Doodi's seat 💛",74,103,2.6,"#b4477a","800")}}
-  pop(t,50,124,240,function(){dan(40,86,1.15,t,"heart",{e:r.v>.9?"happy":undefined});openBook(49.4,110.6,.8,"#3a6a8a",r.v>.2,t)});
-  if(r.v>.95&&Math.random()<.022)r.words.push({x:50,y:106,t:now(),w:pick(["adventure","love","tea","rain","friends","home","one more chapter","magic","plot twist"])});
+  pop(t,74,118,160,function(){armchair(74,112,"#c86a8a");if(!r.flap){rr(87,98,14,9,3,"#ffd6e6");heartShape(94,102.4,1.4,"#ff8fb1")}});
+  if(r.flap){var fk=clamp((now()-r.flap)/500,0,1);X.save();paper(true);X.translate(94,98);X.transform(1,0,0,1-fk*1.6,0,0);rr(-7,-8,14,9,3,"#ffd6e6");paper(false);X.restore();if(fk>.6){rr(82,90,26,9,2,"#fffaf0");txt("Doodi's seat 💛",95,94.6,3,"#b4477a","800")}}
+  pop(t,74,118,240,function(){var dx=74-8*1.15,dy=107-23.2*1.15;danSit(dx,dy,1.15,t,"down",{e:r.v>.9?"happy":undefined});openBook(74,dy+22*1.15,.95,"#3a6a8a",r.v>.2,t)});
+  if(popK(t,240)>=1){if(r.v<.98)hint(t,86,136,"DRAG →","down");else if(!r.flap)hint(t,94,102,"LIFT ME","down")}
+  if(r.v>.95&&Math.random()<.022)r.words.push({x:74,y:96,t:now(),w:pick(["adventure","love","tea","rain","friends","home","one more chapter","magic","plot twist"])});
   r.words=r.words.filter(function(w){var k=(now()-w.t)/2600;if(k>1)return false;X.globalAlpha=1-k;hand(w.w,w.x+Math.sin(k*5)*10,w.y-k*60,5.5,"#b4477a");X.globalAlpha=1;return true});
   for(var i=0;i<4;i++)pop(t,96,124,300+i*60,function(){book(88+((i*3)%5),118-i*4,16,4,["#ff8fb1","#ffd34d","#9ad8ff","#b9a0ea"][i])});
   pullTab(78,132,r.v,"PULL",t,"x");drawConf();drawParts();flipFx(t)},
- tap:function(x,y){var r=G.r;if(x>74+r.v*24&&x<98+r.v*24&&y>126&&y<148){G.drag={sx:x,v0:r.v};return}if(!r.flap&&x>62&&x<86&&y>94&&y<110){r.flap=now();snd("pop");hearts(5,74,98);cap("Under the cushion: a seat reserved for me. Permanently. Non negotiable. 💛")}},
+ tap:function(x,y){var r=G.r;if(x>74+r.v*24&&x<98+r.v*24&&y>126&&y<148){G.drag={sx:x,v0:r.v};return}if(!r.flap&&x>84&&x<104&&y>92&&y<110){r.flap=now();snd("pop");hearts(5,94,98);cap("Under the cushion: a seat reserved for me. Permanently. Non negotiable. 💛")}},
  drag:function(x){var r=G.r,d=G.drag;r.v=clamp(d.v0+(x-d.sx)/24,0,1);if(r.v>.98&&!r.lit){r.lit=1;snd("pop");sfx("chime");cap("Lamp on. Tea's hot. Do not disturb, she's at the good part. 📖✨")}},
  release:function(){}});
 /* 2 her favourite */
-SC.push({enter:function(){G.f={out:0};cap("Chapter Two. Every library has one book with a little light on it. Find hers. ✨");nav()},
+SC.push({enter:function(){G.f={out:0};cap("Chapter Two. Every library has one book with a little light on it. 👉 Tap the glowing book. ✨");nav()},
  draw:function(t){var f=G.f;pageBase(t,"2","Chapter Two: Her Favourite");
   pop(t,60,128,0,function(){rr(18,40,84,88,2,"#8a5a3a");for(var s=0;s<3;s++){rr(20,46+s*27,80,24,1,"#6a3e26");rr(18,68+s*27,84,3,1,"#9a6a4a")}});
   var cols=["#e86a7a","#5aa8e8","#ffd34d","#7fc8a0","#b9a0ea","#ff9fc0","#e8a85a","#6a8ad8"];for(var s=0;s<3;s++)for(var i=0;i<9;i++){if(s===1&&i===4)continue;(function(s,i){pop(t,60,128,100+s*80+i*20,function(){var h=16+((i*7+s*3)%6);book(22+i*8.6,68+s*27-h,7,h,cols[(i+s*3)%8])})})(s,i)}
-  if(!f.out){pop(t,60,128,600,function(){var gl=.5+.5*Math.sin(t/300);glowA(60.5,85,14,"rgba(255,230,140,.95)",.5+.3*gl);book(57,72,7,23,"#3a6a8a");X.save();X.translate(60.5,83.5);X.rotate(-Math.PI/2);txt("A LITTLE LIFE",0,0,2.2,"#fff","800");X.restore()});if(Math.floor(t/500)%2)hand("tap the glowing one",60,136,6,"#b4477a")}
+  if(!f.out){var gk=popK(t,600);if(gk>0){var gl=.5+.5*Math.sin(t/260),fy=-3-Math.sin(t/400)*1.5;X.fillStyle="rgba(30,15,10,"+(.35*gk)+")";X.fillRect(20,46,80,76);X.save();X.translate(60.5,83.5);for(var ry=0;ry<14;ry++){var ra=ry/14*6.283+t/1600;X.fillStyle="rgba(255,214,90,"+((.28+.18*gl)*gk)+")";X.beginPath();X.moveTo(0,0);X.lineTo(Math.cos(ra)*48,Math.sin(ra)*48);X.lineTo(Math.cos(ra+.13)*48,Math.sin(ra+.13)*48);X.fill()}X.restore();glowA(60.5,83.5+fy,22,"rgba(255,220,110,1)",(.75+.25*gl)*gk);glowA(60.5,83.5+fy,10,"rgba(255,250,210,1)",gk);
+   for(var q=0;q<8;q++){var a=q/8*6.283+t/900,rad=14+Math.sin(t/300+q)*3;X.globalAlpha=gk*(.5+.5*Math.sin(t/200+q));starShape(60.5+Math.cos(a)*rad,83.5+Math.sin(a)*rad*1.2,1.4,.6,"#ffd34d");X.globalAlpha=1}
+   X.save();X.translate(0,fy);X.translate(60.5,95);X.scale(1,gk);X.translate(-60.5,-95);book(57,72,7,23,"#3a6a8a");X.strokeStyle="rgba(255,230,120,"+(.6+.4*gl)+")";X.lineWidth=.8;X.strokeRect(56.4,71.4,8.2,24.2);X.save();X.translate(60.5,83.5);X.rotate(-Math.PI/2);txt("A LITTLE LIFE",0,0,2.2,"#fff","800");X.restore();X.restore();if(gk>=1)hint(t,60.5,66,"TAP ME","down")}}
   else{var k=clamp((now()-f.out)/900,0,1),e=sm(k);X.fillStyle="rgba(40,20,30,"+(.45*e)+")";X.fillRect(6,8,106,142);X.save();X.translate(lerp(60.5,60,e),lerp(83.5,80,e));var sc=lerp(.3,1,e);X.scale(sc,sc);paper(true);
    rr(-46,-38,92,76,3,"#3a6a8a");paper(false);rr(-44,-36,43,72,2,"#fffaf0");rr(1,-36,43,72,2,"#fffaf0");ln(0,-36,0,36,"rgba(0,0,0,.2)",.6);
    hand("A Little Life",-22.5,-22,8,"#2a4a6a");txt("Hanya Yanagihara",-22.5,-12,3.4,"#5a6a7a","700");txt("★ ★ ★ ★ ★",-22.5,-4,4.6,"#e0a84a","800");txt("Danoya's favourite",-22.5,4,3.4,"#b4477a","800");txt("of all time",-22.5,9,3.4,"#b4477a","800");heartShape(-22.5,22,3,"#ff8fb1");
@@ -411,7 +420,7 @@ SC.push({enter:function(){G.f={out:0};cap("Chapter Two. Every library has one bo
   nav([{t:"✍️ Write my review",f:review}])}}});
 function review(){modal('<h3>📖 WHY I LOVE IT</h3><p class="qhint">In your own words. It stays here on this page, in your library.</p><textarea class="qa" id="rv" rows="5" placeholder="It made me feel...">'+esc(S.favNote)+'</textarea><button class="go" id="rvB">Save to the page 📚</button>');$("rvB").onclick=function(){S.favNote=$("rv").value.trim().slice(0,260);store();mclose();snd("pop");hearts(6,82,80);cap("Saved, right there on the page. I'm reading it the second I finish the book. Maybe before. 💛")}}
 /* 3 her shelf */
-SC.push({enter:function(){cap("Chapter Three. Your shelf. Every book you read in 2027 goes up here. Tap a spine to see it. 📚");shelfNav()},
+SC.push({enter:function(){cap("Chapter Three. Your shelf. 👉 Tap ➕ Add a book below for every book you read. Tap a spine to see it. 🎯 sets your 2027 goal. 📚");shelfNav()},
  draw:function(t){pageBase(t,"3","Chapter Three: Her Shelf");var b=S.books;
   pop(t,60,112,0,function(){rr(16,34,88,78,2,"#9a6a4a");for(var s=0;s<3;s++){rr(18,38+s*25,84,22,1,"#7a4a32");rr(16,60+s*25,88,2.4,1,"#b07a52")}});
   G.spines=[];b.forEach(function(bk,i){if(i>=27)return;var s=Math.floor(i/9),j=i%9,h=14+((bk.t.length*3)%7),x=20+j*9.1,y=60+s*25-h,born=bk.born&&now()-bk.born<600?sm((now()-bk.born)/600):1;G.spines.push({x:x,y:y,w:8,h:h,i:i});
@@ -441,7 +450,7 @@ function drawBookmark(g,x,y,s,b,t){g.save();g.translate(x,y);g.scale(s,s);var w=
 function heartAt(g,x,y,s){g.beginPath();g.moveTo(x,y+s*.35);g.bezierCurveTo(x-s,y-s*.4,x-s*.4,y-s,x,y-s*.45);g.bezierCurveTo(x+s*.4,y-s,x+s,y-s*.4,x,y+s*.35);g.fill()}
 function starAt(g,x,y,R){g.beginPath();for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,r=i%2?R*.42:R;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}g.closePath();g.fill()}
 function cyc(arr,v){return arr[(arr.indexOf(v)+1)%arr.length]}
-SC.push({enter:function(){cap("Chapter Four. The Bookmark Workshop. Design one for your next book. No more folding the corners. (I've seen you.) 🔖");bmNav()},
+SC.push({enter:function(){cap("Chapter Four. The Bookmark Workshop. 👉 Use the buttons below to change it, then tap 💾 Keep it to save it to your photos. No more folding corners. (I've seen you.) 🔖");bmNav()},
  draw:function(t){pageBase(t,"4","Chapter Four: The Bookmark Workshop");pop(t,60,128,0,function(){rr(24,36,72,96,4,"#f0e0d0");for(var i=0;i<6;i++)ln(26,44+i*14,94,44+i*14,"rgba(180,140,110,.25)",.4)});
   pop(t,60,128,200,function(k){X.save();X.translate(60,84);X.rotate(Math.sin(t/1200)*.05);X.translate(-60,-84);drawBookmark(X,60,86,.9,S.bm,t);X.restore()});if(G.kept&&now()-G.kept<2600)banner(t,G.kept,"BOOKMARK MADE!","🔖 ✨",40,["#b4477a","#d86a9a"]);drawConf();drawParts();flipFx(t)}});
 function bmNav(){nav([{t:"🎨 Colour",f:function(){S.bm.c=cyc(BMC,S.bm.c);store();snd("pop")}},{t:"✨ Pattern",f:function(){S.bm.p=cyc(BMP,S.bm.p);store();snd("pop")}},{t:"🌙 Sticker",f:function(){S.bm.st=cyc(BMS,S.bm.st);store();snd("pop")}},{t:"🎀 Tassel",f:function(){S.bm.tc=cyc(["#ffd34d","#fff","#ff5c93","#3a6a8a","#7fc8a0"],S.bm.tc);store();snd("pop")}},{t:"✍️ Words",f:bmWords},{t:"💾 Keep it",c:"go",f:bmKeep}])}
@@ -450,17 +459,21 @@ function bmKeep(){var c=document.createElement("canvas");c.width=300;c.height=10
  modal('<h3>🔖 YOUR BOOKMARK</h3><p class="qhint">Press and hold the picture to save it to your photos. Print it, or use it as a lock screen. 💛</p><img src="'+url+'" alt="Your bookmark" style="display:block;margin:0 auto;max-height:52vh;border-radius:10px;box-shadow:0 6px 18px #0003"><button class="go" onclick="document.getElementById(\'modal\').classList.remove(\'on\')">Done</button>');cap("Beautiful. A bookmark worthy of the best reader I know.")}
 /* 5 reading nook */
 var NOOK=["Shh. I'm on page 4. You're on page 60. As usual.","Is it the good part? Your face says it's the good part.","I made you tea. Imaginary tea. Still counts. ☕","Don't spoil it for me. I can see you smirking.","You're so cute when you're concentrating.","Okay, I'm reading too. Mostly watching you read. Same thing."];
-SC.push({enter:function(){G.n={end:0,dur:0,li:0,rain:RAIN};cap("Chapter Five. The Reading Nook. Pick a time, get cosy, and I'll read next to you. 🌧️");nookNav()},
+SC.push({enter:function(){G.n={end:0,dur:0,li:0,rain:RAIN};cap("Chapter Five. The Reading Nook. 👉 Pick a timer below, get cosy, and I'll read next to you. Turn the rain on for extra cosy. 🌧️");nookNav()},
  draw:function(t){var n=G.n;pageBase(t,"5","Chapter Five: The Reading Nook");var running=n.end&&now()<n.end;
   pop(t,60,70,0,function(){rr(26,32,40,34,2,"#2a3a6a");X.save();X.beginPath();X.rect(26,32,40,34);X.clip();stars(t,8,.7,70);if(RAIN){for(var i=0;i<30;i++){var rx=26+((i*13.7+t/20)%40),ry=32+((i*21.3+t/6)%34);ln(rx,ry,rx-1,ry+3,"rgba(200,220,255,.6)",.3)}}else{circ(56,40,3.4,"#fff6d0")}X.restore();X.strokeStyle="#fffaf0";X.lineWidth=1.4;X.strokeRect(26,32,40,34);ln(46,32,46,66,"#fffaf0",1);ln(26,49,66,49,"#fffaf0",1);rr(24,66,44,3,1,"#e8d8c8");X.fillStyle="#ff9fc0";X.beginPath();X.moveTo(22,30);X.quadraticCurveTo(28,48,24,70);X.lineTo(20,70);X.lineTo(20,30);X.fill();X.beginPath();X.moveTo(70,30);X.quadraticCurveTo(64,48,68,70);X.lineTo(72,70);X.lineTo(72,30);X.fill()});
   pop(t,92,120,120,function(){lamp(92,120,1)});
-  pop(t,52,128,200,function(){rr(18,104,70,22,8,"#b49af0");rr(16,98,12,26,6,"#9a82d0");rr(78,98,12,26,6,"#9a82d0");doodi(22,72,1.05,t,"heart",{e:running?"blink":"happy"});dan(46,73.6,1.05,t,"heart",{e:running?"blink":"happy"});openBook(31.5,95,.7,"#5aa8e8",false,t);openBook(54.4,96.6,.7,"#3a6a8a",running&&Math.floor(t/4000)%2,t);rr(20,108,66,18,8,"#c9b4f6");for(var i=0;i<5;i++)heartShape(28+i*12,116,1.2,"rgba(255,255,255,.6)")});
+  pop(t,52,130,200,function(){rr(14,88,76,26,8,"#9a82d0");rr(16,90,72,4,2,"#b49af0");rr(18,106,68,12,4,"#b49af0");rr(10,96,12,26,6,"#8a72c0");rr(82,96,12,26,6,"#8a72c0");rr(20,118,4,8,1,"#6a4a3a");rr(80,118,4,8,1,"#6a4a3a");
+   var s=1.05,ex=running?"blink":"happy",dx=26,dy=107-23*s,nx=dx+21.6*s,ny=107-23.2*s;doodiSit(dx,dy,s,t,"hold",{e:ex,blanket:1});danSit(nx,ny,s,t,"hold",{e:ex,blanket:1});
+   circ(dx+19.6*s,dy+21.8*s,1.4*s,K.skin);
+   X.fillStyle="#ffc6dc";X.beginPath();X.moveTo(20,104);X.quadraticCurveTo(52,98,84,104);X.lineTo(86,119);X.quadraticCurveTo(52,123,18,119);X.closePath();X.fill();for(var i=0;i<6;i++)heartShape(26+i*10,110+(i%2)*4,1.2,"rgba(255,255,255,.7)");X.strokeStyle="#ff8fb1";X.lineWidth=.6;X.beginPath();X.moveTo(20,104);X.quadraticCurveTo(52,98,84,104);X.stroke();
+   openBook(dx+5*s,104,.85,"#5aa8e8",false,t);openBook(nx+11*s,104,.85,"#3a6a8a",running&&Math.floor(t/4000)%2,t);glowA(dx+19.6*s,dy+21.8*s,5,"rgba(255,170,210,.9)",.35+.15*Math.sin(t/400))});
   if(running){var left=Math.max(0,n.end-now()),m=Math.floor(left/60000),s=Math.floor(left/1000)%60;rr(30,132,40,10,4,"rgba(74,46,58,.85)");txt(m+":"+(s<10?"0":"")+s,50,137.2,5,"#fff","900");var li=Math.floor((now()-(n.end-n.dur))/90000)%NOOK.length;if(li!==n.li){n.li=li;cap(NOOK[li],"Doodi, whispering")}if(Math.floor(t/1000)!==n.lt){n.lt=Math.floor(t/1000);if(n.lt%60===0)snd("tick")}}
   else if(n.end&&!n.done){n.done=1;var add=Math.round(n.dur/60000);S.mins+=add;store();sfx("bloom");confetti(50,60,90);cap("Time's up! +"+add+" minutes of reading. That's "+S.mins+" minutes in your library so far. So proud of you. ⭐");nookNav()}
   txt("📖 "+S.mins+" min read",96,142,3.4,"#b4477a","800");drawConf();drawParts();flipFx(t)}});
 function nookNav(){var n=G.n,running=n.end&&now()<n.end,l=[];if(running)l.push({t:"⏹ Stop",f:function(){var used=now()-(n.end-n.dur);n.dur=Math.max(60000,used);n.end=now()-1;n.done=0}});else[10,20,30].forEach(function(m){l.push({t:"⏱ "+m+" min",f:function(){n.dur=m*60000;n.end=now()+n.dur;n.done=0;n.li=-1;snd("pop");nookNav()}})});l.push({t:RAIN?"🌧️ Rain: on":"🌙 Rain: off",f:function(){RAIN=!RAIN;nookNav()}});nav(l)}
 /* 6 our story */
-SC.push({enter:function(){G.o={v:0,met:0};cap("Chapter Six. Every good book has a hard middle part. Ours is the distance. 🌍");later(4200,function(){if(!G.o.met&&G.o.v<.1)cap("Pull the tab. Bring me over. ✈️")});nav()},
+SC.push({enter:function(){G.o={v:0,met:0};cap("Chapter Six. Every good book has a hard middle part. Ours is the distance. 🌍");later(4200,function(){if(!G.o.met&&G.o.v<.1)cap("👉 Drag the pink PULL tab to the right. Bring me over. ✈️","What to do")});nav()},
  draw:function(t){var o=G.o;pageBase(t,"6","Chapter Six: Our Story");
   pop(t,22,104,0,function(){X.fillStyle="#e8c8a0";X.beginPath();X.moveTo(8,104);X.quadraticCurveTo(22,86,38,104);X.fill();ln(30,104,31,84,"#7a5a3a",1);X.fillStyle="#5cb85a";for(var f=0;f<5;f++){var fa=-2.6+f*.55;X.beginPath();X.ellipse(31+Math.cos(fa)*3,84+Math.sin(fa)*3,3.6,1,fa,0,7);X.fill()}rr(12,90,10,14,1,"#d8b890");rr(14,93,2,2,.3,"#ffd38a");txt("RAK",20,110,4,"#b4477a","900")});
   pop(t,98,104,120,function(){for(var h=0;h<3;h++){rr(84+h*8,88-h*3,8,16+h*3,0,["#b8584a","#a85a5a","#c86a5a"][h]);X.fillStyle="#7a3a3a";X.beginPath();X.moveTo(83+h*8,88-h*3);X.lineTo(88+h*8,83-h*3);X.lineTo(93+h*8,88-h*3);X.fill();rr(86+h*8,92-h*3,2,2,.3,"#ffd38a")}txt("BORO",98,110,4,"#b4477a","900")});
@@ -468,7 +481,7 @@ SC.push({enter:function(){G.o={v:0,met:0};cap("Chapter Six. Every good book has 
   var u=o.met?1:o.v,bx2=lerp(36,82,u),by2=94-Math.sin(u*Math.PI)*14;
   pop(t,60,104,320,function(){dan(84,64,.95,t,o.met?"hold":"hi",{e:o.met?"heart":"happy"})});
   if(!o.met)pop(t,60,104,380,function(){doodi(bx2-10,by2-30,.95,t,"wave",{e:"happy"})});else{var mk=(now()-o.met)/1000;doodi(84-21.6*.95,62.4,.95,t,"hold",{e:"heart"});if(Math.random()<.08)hearts(1,78,80);if(mk>.5){X.globalAlpha=clamp((mk-.5)/.8,0,1);hand("to be continued...",60,128,9,"#b4477a");X.globalAlpha=1}}
-  if(!o.met)pullTab(14,124,o.v,"PULL",t,"x");drawConf();drawParts();flipFx(t)},
+  if(!o.met){pullTab(14,124,o.v,"PULL",t,"x");if(o.v<.05&&popK(t,380)>=1)hint(t,22,128,"DRAG →","down")}drawConf();drawParts();flipFx(t)},
  tap:function(x,y){var o=G.o;if(!o.met&&x>10+o.v*24&&x<34+o.v*24&&y>118&&y<140)G.drag={sx:x,v0:o.v}},
  drag:function(x){var o=G.o,d=G.drag;o.v=clamp(d.v0+(x-d.sx)/24,0,1);if(o.v>.98&&!o.met){o.met=now();G.drag=null;sfx("bloom");burstH(24,78,80);confetti(50,78,80);cap("Made it. I've read ahead, you know. I know how this one ends. 💛");later(4000,function(){cap("Spoiler: it's us. Same city. Same shelf. Two bookmarks in two books, one sofa.")})}},
  release:function(){var o=G.o;if(!o.met)o.v=Math.max(0,o.v-.0)}});
